@@ -1,0 +1,12 @@
+<program>::= <program> <statement> | <statement>
+<statement>::= <show-command>; | <check-command>;
+<show-command>::= SHOW COURSES <condition> | SHOW STUDENTS | SHOW GRADES <student-id> | SHOW GPA <student-id> | SHOW ELIGIBLE <student-id> | SHOW PREREQUISITES <course-id>
+<check-command>::= CHECK <student-id> <course-id>
+<condition>::= ε | WHERE CREDITS <operator> <number>
+<operator>::= = | > | >= | < | <=
+<number>::= <digit> <number> | <digit>
+<digit>::= 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 0
+<student-id>::= s <number>
+<course-id>::= <string> <number>
+<string>::= <char> <string> | <char>
+<char>::= A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z

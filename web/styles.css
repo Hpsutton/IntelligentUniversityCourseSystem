@@ -1,0 +1,75 @@
+body {
+    background-color: #111419;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+}
+
+.page {
+    background-color: #1b2027;
+    border-radius: 8px;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.app-header {
+    background-color: #224079;
+    text-align: center;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+button {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 10px;
+    width: 20%;
+    border-radius: 25px;
+}
+
+button:hover {
+    background-color: #d0d0d0;
+    color: #000000;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+label {
+    font-weight: bold;
+    padding: 10px;
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    background-color: #464d5d;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #aaaaaa;
+}
+
+.dropdown {
+    background-color: #1b2027;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+    width: 15%;
+}
+
+.eligible {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.uneligible {
+    color: #ff0000;
+    font-weight: bold;
+}

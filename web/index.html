@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<html>
+    <head>
+        <title>University Registration System</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <section class="page">
+            <header class="app-header">
+                <h2>&#x1F393</h2>
+                <h1>University Registration System</h1>
+                <h4>Student Academic Information Portal</h4>
+            </header>
+
+            <section class="student-info">
+                <p>
+                    <label for="select-student">Select Student</label>
+                    <select id="select-student" name="student" class="dropdown">
+                        <option value="s001">Alice -- s001</option>
+                        <option value="s002">Bob -- s002</option>
+                        <option value="s003">Charlie -- s003</option>
+                        <option value="s004">Diana -- s004</option>
+                    </select>
+                </p>
+                <button type="button" id="student-button">Show Student Information</button>
+            </section>
+            <hr>
+
+            <section class="display-student-info">
+            </section>
+
+            <section class="course-eligibility">
+                <h4>Course Eligibility</h4>
+                <p>
+                    <label for="select-course">Select Course</label>
+                    <select id="select-course" name="course" class="dropdown">
+                        <option value="CS101">CS101</option>
+                        <option value="CS102">CS102</option>
+                        <option value="CS201">CS201</option>
+                        <option value="CS202">CS202</option>
+                        <option value="CS301">CS301</option>
+                        <option value="CS302">CS302</option>
+                        <option value="CS303">CS303</option>
+                        <option value="MATH101">Math101</option>
+                        <option value="MATH201">Math201</option>
+                        <option value="WEB101">Web101</option>
+                    </select>
+                </p>
+                <button type="button" id="eligibility-button">Check Eligibility</button>
+            </section>
+            <hr>
+
+            <section class="eligibility-results">
+            </section>
+
+            <footer>
+                <p>Hayden Sutton - Programming Languages and Paradigms Final Project</p>
+            </footer>
+        </section>
+    </body>
+</html>
