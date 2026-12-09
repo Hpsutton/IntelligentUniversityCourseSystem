@@ -88,3 +88,17 @@
     [(< (calculate-gpa records) 3.0) "Satisfactory"]
     [(< (calculate-gpa records) 3.5) "Good"]
     [(<= (calculate-gpa records) 4.0) "Excellent"]))
+
+(module+ main
+  (define student-id 
+    (vector-ref (current-command-line-arguments) 0))
+
+  (define records
+    (cond
+      [(string=? student-id "s001") alice-grades]
+      [(string=? student-id "s002") bob-grades]
+      [(string=? student-id "s003") charlie-grades]
+      [(string=? student-id "s004") diana-grades]
+      [else (error "Student not found")]))
+  
+  (displayln (calculate-gpa records)))

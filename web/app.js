@@ -60,13 +60,29 @@ function calculateGPA(grades) {
     return totalPoints / grades.length;
 }
 
-function showInformation() {
+async function showInformation() {
     const studentID = document.querySelector("#select-student");
     const student = getStudent(studentID.value);
     const studentInfo = document.querySelector(".display-student-info");
 
     if (!student) {
         studentInfo.textContent = "Student not found.";
+        return;
+    }
+
+    const response = await fetch("/api/gpa", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            student: studentID.value
+        })
+    });
+
+    const result = await response.json();
+        if (!response.ok) {
+        alert(result.error || "Server request failed.");
         return;
     }
 
@@ -85,7 +101,7 @@ function showInformation() {
     studentInfo.appendChild(averageElement);
 
     const gpaElement = document.createElement("p");
-    gpaElement.textContent = "GPA: " + calculateGPA(student.grades).toFixed(2);
+    gpaElement.textContent = "GPA: " + result.gpa;
     studentInfo.appendChild(gpaElement);
 
     const courseElement = document.createElement("ul");
@@ -121,17 +137,34 @@ function checkEligibility(student, course) {
     return true;
 }
 
-function showEligibility() {
+async function showEligibility() {
     const studentID = document.querySelector("#select-student");
     const courseID = document.querySelector("#select-course");
     const student = getStudent(studentID.value);
-    
+
     if (!student) {
         alert("Student not found.");
         return;
     }
 
-    const eligible = checkEligibility(student, courseID.value);
+    const response = await fetch("/api/eligibility", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            student: studentID.value,
+            course: courseID.value
+        })
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+        alert(result.error || "Server request failed.");
+        return;
+    }
+
+    const eligible = result.eligible;
     const eligibilityInfo = document.querySelector(".eligibility-results");
     const resultElement = document.createElement("p");
 
@@ -141,17 +174,11 @@ function showEligibility() {
     }
     else {
         resultElement.textContent = student.name + " is not eligible to enroll in " + courseID.value + ".";
-        const prereqs = prerequisites[courseID.value];
-        const missingPrereqs = [];
-        for (let prereq of prereqs) {
-            if (!hasPassed(student, prereq)) {
-                missingPrereqs.push(prereq);
-            }
-        }
+        const missingPrereqs = result.missingPrerequisites;
         if (missingPrereqs.length > 0) {
             const prereqElement = document.createElement("p");
-            prereqElement.textContent = "Missing prerequisites: " + missingPrereqs.join(", ");
-            resultElement.appendChild(prereqElement);
+            resultElement.appendChild(document.createElement("br"));
+            resultElement.append("Missing prerequisites: " + missingPrereqs.join(", "));
         }
         resultElement.className = "uneligible";
     }
@@ -160,6 +187,91 @@ function showEligibility() {
 
     const line = document.createElement("hr")
     eligibilityInfo.appendChild(line);
+}
+
+async function showQuery() {
+    const query = document.querySelector(".uql-input").value;
+
+    const response = await fetch("/api/query", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            query: query
+        })
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+        alert(result.error);
+        return;
+    }
+
+    const uqlElement = document.querySelector(".query-output");
+    uqlElement.textContent = " ";
+
+    let resultElement = document.createElement("p");
+    if (result.gpa !== undefined) {
+        resultElement.textContent = "GPA: " + result.gpa;
+    }
+    else if(Array.isArray(result.courses)) {
+        resultElement = document.createElement("ul");
+        for (let course of result.courses) {
+            const item = document.createElement("li");
+            item.textContent = course;
+            resultElement.appendChild(item);
+        }
+    }
+    else if(Array.isArray(result.students)) {
+        resultElement = document.createElement("ul");
+        for (let student of result.students) {
+            const item = document.createElement("li");
+            item.textContent = student.id + ": " + student.name;
+            resultElement.appendChild(item);
+        }
+    }
+    else if (Array.isArray(result.grades)) {
+        resultElement = document.createElement("ul");
+        for (let grade of result.grades) {
+            const item = document.createElement("li");
+            item.textContent = grade.course + ": " + grade.grade + "%";
+            resultElement.appendChild(item);
+        }
+    }
+    else if (Array.isArray(result.eligible)) {
+        resultElement = document.createElement("ul");
+        for (let course of result.eligible) {
+            const item = document.createElement("li");
+            item.textContent = course;
+            resultElement.appendChild(item);
+        }
+    }
+    else if (Array.isArray(result.prerequisites)) {
+        resultElement = document.createElement("ul");
+        for (let prereq of result.prerequisites) {
+            const item = document.createElement("li");
+            item.textContent = prereq;
+            resultElement.appendChild(item);
+        }
+    }
+    else if (typeof result.eligible === "boolean") {
+        resultElement.textContent = result.student + ": " + result.course + " - " + (result.eligible ? "Eligible" : "Ineligible");
+    }
+    else if (result.courses !== undefined) {
+        if (Array.isArray(result.courses)) {
+            resultElement = document.createElement("ul");
+            for (let course of result.courses) {
+                const item = document.createElement("li");
+                item.textContent = course;
+                resultElement.appendChild(item);
+            }
+        }
+        else if (typeof result.courses === "string") {
+            resultElement.textContent = "No matching courses";
+        }
+    }
+    uqlElement.appendChild(resultElement);
 }
 
 document
@@ -174,4 +286,11 @@ document
   .addEventListener("click", function (event) {
     event.preventDefault();
     showEligibility();
+  });
+
+document
+  .querySelector("#uql-button")
+  .addEventListener("click", function (event) {
+    event.preventDefault();
+    showQuery();
   });
